@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jyothika Kokkula · AI and Software Engineer</title>
+<meta name="description" content="Jyothika Kokkula, MSc Artificial Intelligence student at Teesside University. I build LLM systems that show their evidence: RAG, agents and automations with measured results.">
+<meta name="theme-color" content="#07090D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jyothika Kokkula · AI / LLM Engineer">
+<meta property="og:description" content="I build LLM systems that show their evidence. RAG, agents and automations, verified by code and measured honestly.">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Jyothika Kokkula · AI / LLM Engineer">
+<meta name="twitter:description" content="I build LLM systems that show their evidence.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D1117'/%3E%3Cpath d='M20 34l9 9 16-20' fill='none' stroke='%2322D3EE' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090D; --bg2:#0D1117; --card:#10151D; --line:#1E2633; --ink:#E8EDF4; --muted:#8B95A7;
+  --cyan:#22D3EE; --violet:#8B5CF6; --green:#34D399; --pink:#F472B6;
+  --grad:linear-gradient(120deg,#22D3EE,#8B5CF6 60%,#F472B6);
+  --font-display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --font-body:"Inter","Segoe UI",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",Consolas,"Courier New",monospace;
+  --s2:8px;--s3:16px;--s4:24px;--s5:40px;--s6:64px;--s7:104px;--radius:16px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.65 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-image:radial-gradient(900px 500px at 85% -5%,rgba(139,92,246,.22),transparent 60%),radial-gradient(700px 500px at -5% 20%,rgba(34,211,238,.14),transparent 60%),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:auto,auto,48px 48px,48px 48px;background-attachment:fixed}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 var(--s4)}
+.mono{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+mark{background:rgba(34,211,238,.14);color:#9BEAF6;padding:1px 6px;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.skip{position:absolute;left:-999px;top:8px;background:var(--cyan);color:#001;padding:10px 16px;border-radius:10px;z-index:100}
+.skip:focus{left:8px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* nav: floating pill */
+nav{position:sticky;top:14px;z-index:10;display:flex;justify-content:center;padding:0 var(--s3)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);width:auto;max-width:860px;height:52px;padding:0 10px 0 22px;background:rgba(13,17,23,.7);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:99px}
+.logo{font-family:var(--font-display);font-weight:700;font-size:17px;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+nav ul a{white-space:nowrap}
+.logo .short{display:none}
+nav ul{display:flex;gap:4px;list-style:none;padding:0}
+nav ul a{display:block;text-decoration:none;color:var(--muted);font-size:14px;font-weight:500;padding:7px 14px;border-radius:99px;transition:color .2s,background .2s}
+nav ul a:hover{color:var(--ink)}
+nav ul a.active{color:#001;background:var(--cyan)}
+
+/* hero */
+.hero{padding:var(--s6) 0 var(--s6)}
+.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--s6);align-items:center}
+.status{display:inline-flex;gap:10px;align-items:center;color:var(--green);margin-bottom:var(--s4);padding:7px 14px;border:1px solid rgba(52,211,153,.35);background:rgba(52,211,153,.08);border-radius:99px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s ease-out infinite}
+@keyframes pulse{to{box-shadow:0 0 0 10px rgba(52,211,153,0)}}
+h1{font-family:var(--font-display);font-weight:700;font-size:clamp(40px,6vw,80px);line-height:1.03;letter-spacing:-.035em}
+h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:19px;line-height:1.6;max-width:34em;margin-top:var(--s4);color:#B4BDCC}
+.cta{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5)}
+.btn{display:inline-block;padding:13px 24px;border-radius:99px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:rgba(255,255,255,.04);transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:#334155;background:rgba(255,255,255,.08)}
+.btn.primary{background:var(--grad);color:#05070A;border:0;box-shadow:0 8px 30px -8px rgba(139,92,246,.7)}
+.btn.primary:hover{box-shadow:0 12px 40px -6px rgba(34,211,238,.6)}
+.stats{display:flex;flex-wrap:wrap;gap:var(--s5);margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--line)}
+.stats b{display:block;font-family:var(--font-display);font-size:34px;line-height:1.1;letter-spacing:-.02em}
+.stats span{color:var(--muted);font-size:13px}
+
+.hero-side{position:relative;display:flex;justify-content:center;padding-bottom:70px}
+.hero-side::before{content:"";position:absolute;inset:6% 4% 14%;background:var(--grad);filter:blur(70px);opacity:.35;border-radius:50%}
+.avatar{--rx:0deg;--ry:0deg;--px:0px;--py:0px;--gx:50%;position:relative;z-index:0;width:min(100%,390px);overflow:hidden;border:1px solid rgba(255,255,255,.14);border-radius:28px;background:#1a1f29;box-shadow:0 30px 80px -20px rgba(0,0,0,.8),0 0 0 6px rgba(255,255,255,.03);touch-action:manipulation;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .15s ease-out}
+.avatar.sheet canvas{display:block;width:100%;height:auto}
+.avatar.photo{aspect-ratio:4/5}
+.avatar [hidden]{display:none!important}
+.avatar img{width:112%;height:112%;max-width:none;margin:-6%;object-fit:cover;display:block;transform:translate(var(--px),var(--py));transition:transform .15s ease-out}
+.avatar.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent calc(var(--gx) - 25%),rgba(255,255,255,.22) var(--gx),transparent calc(var(--gx) + 25%));pointer-events:none}
+
+.proof{--rx:0deg;--ry:0deg;position:absolute;z-index:2;left:-4%;bottom:0;width:min(88%,360px);background:rgba(13,17,23,.82);backdrop-filter:blur(14px);border:1px solid rgba(34,211,238,.4);border-radius:var(--radius);padding:var(--s4);box-shadow:0 20px 50px -12px rgba(0,0,0,.7),0 0 40px -10px rgba(34,211,238,.4);transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .15s ease-out;will-change:transform}
+.proof .mono{color:var(--cyan)}
+.proof blockquote{font-family:var(--font-display);font-size:21px;font-weight:600;line-height:1.3;margin:12px 0 14px;letter-spacing:-.01em}
+.proof .check{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);border-top:1px dashed var(--line);padding-top:12px;color:var(--muted)}
+.proof .check b{white-space:nowrap;flex:none;color:var(--green);font-weight:700;border:1px solid rgba(52,211,153,.5);background:rgba(52,211,153,.1);border-radius:99px;padding:3px 12px;animation:stamp .5s .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stamp{from{opacity:0;transform:scale(1.8)}to{opacity:1;transform:scale(1)}}
+
+/* sections */
+section{padding:var(--s6) 0}
+.sec-head{margin-bottom:var(--s5)}
+.sec-head .mono{display:inline-block;color:var(--cyan);padding:5px 12px;border:1px solid rgba(34,211,238,.3);border-radius:99px;background:rgba(34,211,238,.06);margin-bottom:var(--s3)}
+h2{font-family:var(--font-display);font-weight:700;font-size:clamp(30px,4.2vw,50px);line-height:1.08;letter-spacing:-.03em;max-width:20em}
+
+/* cards with cursor spotlight */
+.card{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:var(--radius);padding:var(--s5);overflow:hidden;transition:border-color .25s,transform .25s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(34,211,238,.13),transparent 60%);opacity:0;transition:opacity .25s;pointer-events:none}
+.card:hover{border-color:rgba(34,211,238,.45);transform:translateY(-3px)}
+.card:hover::before{opacity:1}
+
+/* projects: bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--s4)}
+.case{grid-column:span 3;display:flex;flex-direction:column}
+.case:first-child{grid-column:span 6}
+.case:first-child .inner{display:grid;grid-template-columns:260px 1fr;gap:var(--s5)}
+.case .big{display:block;font-family:var(--font-display);font-weight:700;font-size:clamp(52px,6vw,76px);line-height:1;letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.case .meta{color:var(--muted);margin-bottom:var(--s3)}
+.case .meta .mono{display:block;margin-top:8px;line-height:1.5}
+.case h3{font-family:var(--font-display);font-weight:700;font-size:26px;line-height:1.15;letter-spacing:-.02em;margin-bottom:var(--s3)}
+.case p{color:#B4BDCC}
+.case p+p{margin-top:var(--s3)}
+.case .eval{border-left:2px solid var(--cyan);padding-left:var(--s3);margin-top:var(--s3);color:#C9D1DE;font-size:15px}
+.case .limit{margin-top:var(--s3);background:rgba(244,114,182,.07);border:1px dashed rgba(244,114,182,.45);border-radius:12px;padding:14px 16px;font-size:15px}
+.case .limit .mono{display:block;color:var(--pink);margin-bottom:4px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s4);list-style:none;padding:0}
+.tags li{font-family:var(--font-mono);font-size:12px;color:#B4BDCC;border:1px solid var(--line);background:rgba(255,255,255,.03);padding:4px 11px;border-radius:99px}
+.links{margin-top:auto;padding-top:var(--s4);display:flex;flex-wrap:wrap;gap:var(--s3)}
+.links a{font-weight:600;color:var(--cyan);text-decoration:none;padding:8px 16px;border:1px solid rgba(34,211,238,.35);border-radius:99px;font-size:14.5px;transition:background .2s}
+.links a:hover{background:rgba(34,211,238,.12)}
+
+/* approach */
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4);list-style:none;padding:0}
+.principles .card{padding:var(--s4) var(--s4) var(--s5)}
+.principles .mono{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--grad);color:#05070A;font-weight:700;margin-bottom:var(--s4);letter-spacing:0}
+.principles strong{font-family:var(--font-display);font-weight:700;font-size:22px;line-height:1.2;letter-spacing:-.02em;display:block;margin-bottom:var(--s2)}
+.principles p{color:var(--muted);font-size:15.5px}
+
+/* timeline */
+.timeline{position:relative;padding-left:36px;display:grid;gap:var(--s4)}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--cyan),var(--violet),transparent)}
+.row{position:relative}
+.row::before{content:"";position:absolute;left:-36px;top:30px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--cyan);box-shadow:0 0 14px rgba(34,211,238,.7)}
+.row .card{padding:var(--s4) var(--s5)}
+.row .mono{color:var(--cyan);display:block;margin-bottom:6px}
+.row h3{font-family:var(--font-display);font-size:22px;font-weight:700;line-height:1.25;letter-spacing:-.015em}
+.row .org{color:var(--muted);margin-bottom:var(--s2)}
+.row p{color:#B4BDCC}
+.row ul{padding-left:20px;color:#B4BDCC}
+.row li{margin-bottom:6px}
+.row li::marker{color:var(--cyan)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4)}
+.skills .card{padding:var(--s4)}
+.skills h3{font-family:var(--font-mono);font-size:12.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);margin-bottom:var(--s3)}
+.skills ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.skills li{font-size:13.5px;color:#D0D7E2;border:1px solid var(--line);background:rgba(255,255,255,.035);padding:3px 11px;border-radius:99px}
+.skills .wide{grid-column:span 2}
+
+/* contact */
+.contact{padding-bottom:var(--s6)}
+.cta-card{text-align:center;padding:var(--s7) var(--s5);border-radius:32px;border:1px solid rgba(139,92,246,.4);background:radial-gradient(600px 300px at 50% 0%,rgba(139,92,246,.28),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01))}
+.cta-card .mono{color:var(--cyan)}
+.cta-card h2{margin:var(--s3) auto 0;max-width:16em}
+.cta-card h2 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta-card .lede{margin:var(--s4) auto 0;color:#B4BDCC}
+.cta-card .cta{justify-content:center}
+footer{color:var(--muted);padding:var(--s4) 0 var(--s5);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s2);border-top:1px solid var(--line);padding-top:var(--s4)}
+
+/* scroll reveal (only when JS runs) */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hero .grid{grid-template-columns:1fr;gap:var(--s5)}
+  .hero-side{padding-bottom:0}
+  .proof{position:relative;left:auto;bottom:auto;width:100%;margin-top:-40px}
+  .hero-side{flex-direction:column;align-items:center}
+  .bento{grid-template-columns:1fr}
+  .case,.case:first-child{grid-column:auto}
+  .case:first-child .inner{grid-template-columns:1fr;gap:var(--s3)}
+  .principles,.skills{grid-template-columns:1fr}
+  .skills .wide{grid-column:auto}
+  .card{padding:var(--s4)}
+  .cta-card{padding:var(--s6) var(--s4)}
+}
+@media (max-width:560px){
+  .logo .full{display:none}
+  .logo .short{display:inline}
+  nav ul a{padding:7px 9px;font-size:13px}
+  nav .wrap{padding-left:16px;gap:var(--s2)}
+  .lede{font-size:17.5px}
+  .stats{gap:var(--s4)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav aria-label="Primary">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Jyothika Kokkula, home"><span class="full">Jyothika Kokkula</span><span class="short" aria-hidden="true">JK</span></a>
+    <ul id="navlinks"></ul>
+  </div>
+</nav>
+
+<main id="main"><div id="app"></div></main>
+<noscript><p style="padding:40px;max-width:40em;margin:auto">This portfolio needs JavaScript to display. Jyothika Kokkula, MSc Artificial Intelligence student, United Kingdom. Email: kokkulajyothika@gmail.com</p></noscript>
+
+<!-- =====================================================================
+     CONTENT  ·  EDIT EVERYTHING HERE
+     - ==double equals== around a phrase turns it into a yellow highlight.
+     - Replace every [PLACEHOLDER] link below (repo urls, demo url).
+     ===================================================================== -->
+<script>
+const CONTENT = {
+  name: "Jyothika Kokkula",
+  email: "kokkulajyothika@gmail.com",
+  linkedin: "https://www.linkedin.com/in/jyothikakokkula",
+  github: "https://github.com/kokkulajyothika",
+  location: "United Kingdom",
+  status: "Open to AI and software roles from 12 Jan 2027",
+
+  hero: {
+    headline: ["I build LLM systems that", "show their evidence."],
+    lede: "MSc Artificial Intelligence student at Teesside University with a Computer Science degree. I build AI systems and the software around them (APIs, automations, tests), and ==measure whether what I built worked==, without overclaiming.",
+    ctas: [ { label: "See the work", href: "#work", primary: true }, { label: "GitHub", href: "github" } ],
+    card: { label: "Research Paper Assistant · output", quote: "“Reranking raised Recall@1 from 94% to 100%.”", stamp: "Quote found in source", verified: "✓ verified" }
+  },
+
+  work: {
+    label: "01 · Selected work",
+    title: "Three projects, each with numbers behind them.",
+    projects: [
+      {
+        big: "100%", bigLabel: "Recall@1 on 17 retrieval questions", dates: "Oct 2026 – now",
+        title: "Research Paper Assistant (RAG)",
+        body: [
+          "RAG over 15 AI research papers: pypdf extraction, overlapping chunks, bi-encoder search and cross-encoder reranking.",
+          "The LLM returns strict JSON with an exact quote per claim. Code ==verifies the quotes==, removes unsupported claims, retries once and refuses off-topic questions."
+        ],
+        eval: "Evaluation: 20 questions (17 retrieval, 3 off-topic). Reranking raised Recall@1 from 94% to 100% (17/17), and 3/3 off-topic questions were refused. 16 unit tests.",
+        stack: ["Python", "PyTorch", "sentence-transformers", "Groq API", "Streamlit", "pytest"],
+        links: [ { label: "Code on GitHub →", href: "https://github.com/kokkulajyothika/Research-Paper-RAG-Assistant" }, { label: "Live demo →", href: "https://kokkulajyothika-research-paper-rag-assistant-app-gzdu8i.streamlit.app/" } ]
+      },
+      {
+        big: "84%", bigLabel: "Agreement with my own ratings (19 adverts)", dates: "Oct 2026 – now",
+        title: "AI Job Hunt Agent",
+        body: [
+          "A scheduled n8n automation that collects UK job ads daily via the Reed and Remotive APIs and filters out senior, outdated and duplicate listings.",
+          "The LLM only classifies requirements, with an exact CV quote as evidence. JavaScript ==verifies the quotes and scores deterministically==, so the same job scores the same every run. Retries, run logging and a weekly summary surface failures instead of hiding them."
+        ],
+        eval: "Blind evaluation on 19 real adverts: agreement with my own ratings rose from 63% to 84% after I added code rules for recruiter-paid training schemes and sales/senior roles. It found 5/5 strong matches.",
+        limit: "I wrote those rules after seeing the 19 adverts, so ==84% is optimistic== until it is tested on unseen ones.",
+        stack: ["n8n", "JavaScript", "Groq API", "REST"],
+        links: [ { label: "Code on GitHub →", href: "https://github.com/kokkulajyothika/AI-Job-Hunt-Agent-n8n" } ]
+      },
+      {
+        big: "82/100", bigLabel: "Same CV, same score across 3 runs", dates: "Oct 2026",
+        title: "AI CV Screening Assistant",
+        body: [
+          "A screening tool with a web form and a JSON webhook API. Personal details are anonymised before any LLM call.",
+          "A weighted rubric is ==scored deterministically in JavaScript==, with evidence quotes checked, so repeated runs give an identical result."
+        ],
+        stack: ["n8n", "Docker", "JavaScript", "Groq API", "HTML/CSS"],
+        links: [ { label: "Code on GitHub →", href: "https://github.com/kokkulajyothika/AI-CV-Screening-n8n" } ]
+      }
+    ]
+  },
+
+  approach: {
+    label: "02 · How I work",
+    title: "Reliability is a feature, so I build it in.",
+    cards: [
+      { title: "Don't trust the model's output.", text: "LLMs propose, code verifies." },
+      { title: "Let code do the maths.", text: "Deterministic scoring means repeatable results." },
+      { title: "Measure before claiming.", text: "Small, honest evals (Recall@k, MRR) plus unit tests." }
+    ]
+  },
+
+  experience: {
+    label: "03 · Experience & education",
+    title: "From AI intern to MSc builder.",
+    rows: [
+      { when: "Aug – Dec 2025", title: "AI Intern", org: "AiSPRY", bullets: [
+        "Built LLM apps in Python and LangChain, including RAG pipelines for document Q&A.",
+        "Built REST APIs to serve AI models.",
+        "Evaluated model responses for accuracy, latency and hallucinations, and built automated testing and evaluation pipelines."
+      ]},
+      { when: "Jan 2026 – Jan 2028", title: "MSc Artificial Intelligence", org: "Teesside University, Middlesbrough", text: "12-month placement from 12 Jan 2027. Modules: Machine Learning, Deep Learning, Computer Vision, NLP, Intelligent Decision Support Systems." },
+      { when: "Oct 2021 – Jul 2025", title: "B.Tech Computer Science and Engineering", org: "Christu Jyothi Institute of Technology and Science", text: "Modules: Data Structures and Algorithms, OOP, Databases, Software Engineering." },
+      { when: "Recognition", bullets: [
+        "Selected from 4,000+ students for the AiSPRY Data Science and AI Programme (via Telangana Academy).",
+        "2nd place, Design Den competition."
+      ]}
+    ]
+  },
+
+  skills: {
+    label: "04 · Toolbox",
+    title: "What I reach for.",
+    groups: [
+      ["LLMs & RAG", "RAG, embeddings, semantic search, cross-encoder reranking, AI agents, LangChain, LangGraph, Groq API, prompt engineering, structured outputs (JSON Schema), LLM output verification, evaluation (Recall@k, MRR)"],
+      ["Machine learning", "PyTorch, sentence-transformers, TensorFlow, scikit-learn, deep learning, CNNs, computer vision, OpenCV, YOLO, Pandas, NumPy"],
+      ["Languages", "Python, JavaScript, SQL, Java, C, C++, HTML/CSS"],
+      ["Software engineering", "Data structures and algorithms, Big O analysis, OOP, software engineering practices, REST API design, automated testing (pytest), unit testing, debugging, version control, Agile teamwork"],
+      ["Backend & web", "REST APIs and webhooks, Flask, Node.js, Express.js, Streamlit, HTML/CSS, JavaScript, n8n automation, Postman"],
+      ["Databases", "MySQL, MongoDB, SQL, data cleaning, Pandas"],
+      ["Tools & DevOps", "Git, GitHub, Docker, Jupyter, PII anonymisation"]
+    ]
+  },
+
+  contact: {
+    label: "05 · Contact",
+    headline: ["Looking for an AI or software engineer who", "checks their work?"],
+    text: "I can explain technical work plainly to non-technical people, too. Open to AI and software engineering roles from 12 January 2027.",
+    buttons: [ { label: "kokkulajyothika@gmail.com", href: "mailto", primary: true }, { label: "LinkedIn", href: "linkedin" }, { label: "GitHub", href: "github" } ]
+  },
+
+  footer: "© 2026 Jyothika Kokkula"
+};
+</script>
+
+<!-- ===================== RENDERER (no need to edit) ===================== -->
+<script>
+document.documentElement.classList.add("js");
+const C = CONTENT;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rich = s => esc(s).replace(/==(.+?)==/g, "<mark>$1</mark>");
+const resolve = h => ({github:C.github, linkedin:C.linkedin, mailto:"mailto:"+C.email}[h] || h);
+const isPlaceholder = h => /^\[.*\]$/.test(h);
+const a = (l, cls) => {
+  const h = resolve(l.href), ph = isPlaceholder(h);
+  const ext = /^https?:/.test(h);
+  return `<a${cls?` class="${cls}"`:""} href="${ph?"#":esc(h)}"${ext?' rel="noopener noreferrer" target="_blank"':""}${ph?` title="Placeholder: replace ${esc(h)} in CONTENT" data-placeholder="${esc(h)}"`:""}>${esc(l.label)}</a>`;
+};
+const head = (id, o) => `<div class="sec-head reveal"><span class="mono">${esc(o.label)}</span><h2 id="${id}-h">${esc(o.title)}</h2></div>`;
+
+const html = `
+<header class="hero" id="top"><div class="wrap grid">
+  <div>
+    <p class="status mono"><span class="dot" aria-hidden="true"></span>${esc(C.status)}</p>
+    <h1>${esc(C.hero.headline[0])} <em>${esc(C.hero.headline[1])}</em></h1>
+    <p class="lede">${rich(C.hero.lede)}</p>
+    <div class="cta">${C.hero.ctas.map(c => a(c, "btn" + (c.primary ? " primary" : ""))).join("")}</div>
+    <div class="stats">${C.work.projects.map(p => `<div><b class="grad">${esc(p.big)}</b><span>${esc(p.title)}</span></div>`).join("")}</div>
+  </div>
+  <div class="hero-side">
+    <figure class="avatar" id="avatar" hidden>
+      <canvas id="avatar-canvas" role="img" aria-label="Portrait of Jyothika Kokkula that turns to follow your cursor" hidden></canvas>
+      <img id="avatar-img" alt="Portrait of Jyothika Kokkula" width="360" height="450">
+    </figure>
+    <aside class="proof" aria-label="Example of a verified claim">
+      <span class="mono">${esc(C.hero.card.label)}</span>
+      <blockquote>${esc(C.hero.card.quote)}</blockquote>
+      <div class="check"><span class="mono">${esc(C.hero.card.stamp)}</span><b>${esc(C.hero.card.verified)}</b></div>
+    </aside>
+  </div>
+</div></header>
+
+<section id="work" aria-labelledby="work-h"><div class="wrap">
+  ${head("work", C.work)}
+  <div class="bento">
+  ${C.work.projects.map(p => `
+  <article class="case card reveal"><div class="inner">
+    <div class="meta"><span class="big">${esc(p.big)}</span><span class="mono">${esc(p.bigLabel)}<br>${esc(p.dates)}</span></div>
+    <div>
+      <h3>${esc(p.title)}</h3>
+      ${p.body.map(t => `<p>${rich(t)}</p>`).join("")}
+      ${p.eval ? `<p class="eval">${rich(p.eval)}</p>` : ""}
+      ${p.limit ? `<div class="limit"><span class="mono">Honest limit</span>${rich(p.limit)}</div>` : ""}
+      <ul class="tags" aria-label="Technologies">${p.stack.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+      <div class="links">${p.links.map(l => a(l)).join("")}</div>
+    </div>
+  </div></article>`).join("")}
+  </div>
+</div></section>
+
+<section id="approach" aria-labelledby="approach-h"><div class="wrap">
+  ${head("approach", C.approach)}
+  <ul class="principles">${C.approach.cards.map((c, i) => `<li class="card reveal"><span class="mono">${i+1}</span><strong>${esc(c.title)}</strong><p>${esc(c.text)}</p></li>`).join("")}</ul>
+</div></section>
+
+<section id="experience" aria-labelledby="experience-h"><div class="wrap">
+  ${head("experience", C.experience)}
+  <div class="timeline">
+  ${C.experience.rows.map(r => `
+  <div class="row reveal"><div class="card">
+    <span class="mono">${esc(r.when)}</span>
+    ${r.title ? `<h3>${esc(r.title)}</h3><p class="org">${esc(r.org)}</p>` : ""}
+    ${r.text ? `<p>${esc(r.text)}</p>` : ""}
+    ${r.bullets ? `<ul>${r.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
+  </div></div>`).join("")}
+  </div>
+</div></section>
+
+<section id="skills" aria-labelledby="skills-h"><div class="wrap">
+  ${head("skills", C.skills)}
+  <div class="skills">${C.skills.groups.map(([k, v], i) => `<div class="card reveal${i === 0 || i === 3 ? " wide" : ""}"><h3>${esc(k)}</h3><ul>${v.split(/,\s*/).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>
+</div></section>
+
+<section class="contact" id="contact" aria-labelledby="contact-h"><div class="wrap">
+  <div class="cta-card reveal">
+    <span class="mono">${esc(C.contact.label)}</span>
+    <h2 id="contact-h">${esc(C.contact.headline[0])} <em>${esc(C.contact.headline[1])}</em></h2>
+    <p class="lede">${esc(C.contact.text)}</p>
+    <div class="cta">${C.contact.buttons.map(b => a(b, "btn" + (b.primary ? " primary" : ""))).join("")}</div>
+  </div>
+</div></section>
+<footer><div class="wrap"><span>${esc(C.footer)}</span><span>${esc(C.location)}</span></div></footer>`;
+
+document.getElementById("app").innerHTML = html;
+document.getElementById("navlinks").innerHTML = [["work","Work"],["approach","Approach"],["experience","Experience"],["skills","Skills"],["contact","Contact"]]
+  .map(([id, l]) => `<li><a href="#${id}">${l}</a></li>`).join("");
+
+// placeholder links should not jump to top
+document.querySelectorAll("[data-placeholder]").forEach(el => el.addEventListener("click", e => e.preventDefault()));
+
+// cursor spotlight on cards
+document.querySelectorAll(".card").forEach(c => c.addEventListener("pointermove", e => {
+  const r = c.getBoundingClientRect(); c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px");
+}, { passive: true }));
+
+// scroll reveal + active nav
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if ("IntersectionObserver" in window && !reduce) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: .08 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+} else document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+
+// head-turn hero: hero-sheet.webp = FRAMES frames side by side (left profile -> right profile, centre in the middle).
+// If the sheet is missing, falls back to a tilting photo.png / photo.svg.
+(() => {
+  const FRAMES = 16, CENTRE = (FRAMES - 1) / 2;
+  const fig = document.getElementById("avatar"), cv = document.getElementById("avatar-canvas"), im = document.getElementById("avatar-img");
+  if (!fig || !cv || !im) return;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  const photoFallback = () => {
+    const names = ["photo.jpg", "photo.jpeg", "photo.png", "photo.webp", "photo.svg"];
+    const next = () => { const n = names.shift(); if (n) im.src = n; };
+    im.onerror = next;
+    im.onload = () => {
+      fig.hidden = false; fig.classList.add("photo");
+      if (still || !fine) return;
+      let raf = 0;
+      addEventListener("pointermove", e => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          const nx = (e.clientX / innerWidth) * 2 - 1, ny = (e.clientY / innerHeight) * 2 - 1;
+          fig.style.setProperty("--ry", (nx * 12).toFixed(2) + "deg");
+          fig.style.setProperty("--rx", (-ny * 9).toFixed(2) + "deg");
+          fig.style.setProperty("--px", (-nx * 10).toFixed(1) + "px");
+          fig.style.setProperty("--py", (-ny * 8).toFixed(1) + "px");
+          fig.style.setProperty("--gx", ((nx + 1) * 50).toFixed(0) + "%");
+        });
+      }, { passive: true });
+      document.addEventListener("pointerleave", () => ["--rx", "--ry", "--px", "--py"].forEach(v => fig.style.setProperty(v, "0")));
+    };
+    next();
+  };
+
+  const sheet = new Image();
+  sheet.onerror = photoFallback;
+  sheet.onload = () => {
+    const fw = Math.floor(sheet.width / FRAMES), fh = sheet.height, ctx = cv.getContext("2d");
+    const size = () => {                                                   // render at screen resolution so it stays crisp
+      const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(fig.clientWidth * dpr) || fw;
+      cv.width = w; cv.height = Math.round(w * fh / fw);
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+    };
+    cv.hidden = false; im.hidden = true; fig.hidden = false; fig.classList.add("sheet"); size();
+    addEventListener("resize", () => { size(); shown = -1; draw(); });
+    let pos = CENTRE, target = CENTRE, hover = false, last = performance.now(), shown = -1;
+    const draw = () => {                                                   // one clean frame, no blending between frames
+      const i = Math.max(0, Math.min(FRAMES - 1, Math.round(pos)));
+      if (i === shown && cv.dataset.ok) return;
+      shown = i; cv.dataset.ok = 1;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(sheet, i * fw, 0, fw, fh, 0, 0, cv.width, cv.height);
+    };
+    draw();
+    if (still) return;                                                     // stays on the centre frame
+    // the head follows the cursor: left of centre -> profile faces left, right of centre -> faces right
+    addEventListener("pointermove", e => {
+      hover = true;
+      const n = Math.max(-1, Math.min(1, (e.clientX / innerWidth) * 2 - 1));
+      target = CENTRE + Math.sign(n) * Math.pow(Math.abs(n), 0.8) * CENTRE;
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => { hover = false; target = CENTRE; });
+    fig.addEventListener("pointerdown", e => {                             // tap left / right of her on touch
+      const r = fig.getBoundingClientRect(); hover = true;
+      target = e.clientX < r.left + r.width / 2 ? 0 : FRAMES - 1;
+      setTimeout(() => { hover = false; target = CENTRE; }, 1200);
+    });
+    const tick = now => {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      pos += (target - pos) * (1 - Math.exp(-dt * (hover ? 22 : 9)));   // stable exponential follow: quick, no overshoot
+      pos = Math.max(0, Math.min(FRAMES - 1, pos));
+      draw(); requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  sheet.src = "hero-sheet.webp";
+})();
+
+// hero card tilts toward the cursor (fine pointers only, off for reduced motion)
+const card = document.querySelector(".proof");
+if (card && !reduce && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  let raf = 0;
+  addEventListener("pointermove", e => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const r = card.getBoundingClientRect();
+      const nx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (innerWidth / 2)));
+      const ny = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (innerHeight / 2)));
+      card.style.setProperty("--ry", (nx * 10).toFixed(2) + "deg");
+      card.style.setProperty("--rx", (-ny * 8).toFixed(2) + "deg");
+      card.style.setProperty("--sx", (8 - nx * 6).toFixed(1) + "px");
+      card.style.setProperty("--sy", (8 - ny * 6).toFixed(1) + "px");
+    });
+  }, { passive: true });
+  document.addEventListener("pointerleave", () => ["--rx", "--ry"].forEach(p => card.style.setProperty(p, "0deg")));
+}
+
+const links = [...document.querySelectorAll("#navlinks a")];
+if ("IntersectionObserver" in window) {
+  const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });
+  document.querySelectorAll("main section").forEach(s => so.observe(s));
+}
+</script>
+</body>
+</html>
